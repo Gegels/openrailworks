@@ -50,9 +50,10 @@ fn main() -> anyhow::Result<()> {
 
     match cli.command {
         Commands::Doctor => cmd_doctor(path)?,
-        Commands::Routes { json, include_incomplete } => {
-            cmd_routes(path, json, include_incomplete)?
-        }
+        Commands::Routes {
+            json,
+            include_incomplete,
+        } => cmd_routes(path, json, include_incomplete)?,
         Commands::Benchmarks => cmd_benchmarks(path)?,
     }
 
@@ -90,13 +91,8 @@ fn cmd_routes(
     include_incomplete: bool,
 ) -> anyhow::Result<()> {
     let install = open_install(path)?;
-    let catalog = scan_routes(
-        &install,
-        &RouteScanOptions {
-            include_incomplete,
-        },
-    )
-    .context("scan routes")?;
+    let catalog =
+        scan_routes(&install, &RouteScanOptions { include_incomplete }).context("scan routes")?;
 
     if json {
         println!("{}", serde_json::to_string_pretty(&catalog)?);
@@ -114,7 +110,11 @@ fn cmd_routes(
         let flags = format!(
             "{}{} scenarios={}",
             if route.has_tracks_bin { "tracks " } else { "" },
-            if route.has_route_properties { "props " } else { "" },
+            if route.has_route_properties {
+                "props "
+            } else {
+                ""
+            },
             route.scenario_count
         );
         println!("  {:<40} {}", route.id, flags.trim());
