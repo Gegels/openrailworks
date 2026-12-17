@@ -49,6 +49,12 @@ cargo build --release -p orw-catalog
 cargo run -p orw-catalog -- doctor --railworks-path /path/to/RailWorks
 ```
 
+## Arbeitsweise wie „Wer wird Millionär“ (Georg)
+
+- Feature-Branch von `develop`, PR gegen `develop`, Agent merged selbst bei grüner CI.
+- **Nie** `release`, Tags `v*` oder Veröffentlichung ohne Georgs ausdrückliches Wort „Release“. Beta/Vorabversionen nur auf seine Anweisung. Siehe [docs/RELEASE_FREIGABE.md](docs/RELEASE_FREIGABE.md).
+- Meldungen an Georg auf Deutsch, in einfachen Worten, bei Entscheidungen und wenn ein Meilenstein fertig ist.
+
 ## Git branches (required)
 
 | Branch | Use |
