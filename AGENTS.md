@@ -19,7 +19,7 @@ Read this file at the start of every Cloud Agent run on this repository.
 | `orw-engine` + wgpu dep, SLO 60@1080p | wgpu window or headless CI smoke |
 | CI matrix Win/Linux/macOS | First route **display** (no driving yet) |
 
-Full roadmap: [docs/ROADMAP.md](docs/ROADMAP.md).
+Full roadmap (M0–M8): [docs/ROADMAP.md](docs/ROADMAP.md). Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Clean-room rule: [CONTRIBUTING.md](CONTRIBUTING.md) — binding for all agents (no disassembly, no copied content).
 
 ## Hard rules
 

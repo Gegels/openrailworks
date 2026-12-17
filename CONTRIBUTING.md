@@ -8,6 +8,18 @@ Thank you for helping build an openOMSI-style runtime for Train Simulator Classi
 - **Read-only** access to the user's RailWorks folder; never patch the original install.
 - Small, reviewable changes per subsystem (catalog, streaming, Lua, signals, …).
 
+## Clean-Room-Regel (verbindlich)
+
+OpenRailWorks ist eine unabhängige Neuentwicklung. Damit das so bleibt:
+
+- **Erlaubt:** Dateien der **eigenen, legal erworbenen** Installation ansehen (Hex-Editor, eigene Testprogramme), Verhalten im Spiel beobachten, öffentlich dokumentierte Formate und Fachliteratur nutzen.
+- **Verboten:** Code oder Assets von Dovetail Games oder Dritten kopieren; Disassembly/Decompile der Spiel-Programmdateien als Vorlage für Code; geleakte oder inoffizielle Quelltexte, Spiel-Dumps oder Dokumente unter NDA.
+- Jede Format-Beschreibung in `docs/FORMATS.md` muss **eigene Beobachtung** sein. Gib in der PR an, wie du sie gewonnen hast (z. B. „Hex-Vergleich zweier eigener Dateien").
+- Wer Spielcode eingesehen hat (außerhalb des Erlaubten), schreibt für diesen Bereich **nicht** mit.
+- Testdaten im Repo: nur **selbst erzeugte, winzige Fixtures**, nie Auszüge aus echten Spieldateien.
+
+Mit deiner PR bestätigst du, dass du diese Regel eingehalten hast.
+
 ## Development setup
 
 ```bash
