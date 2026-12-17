@@ -98,10 +98,5 @@ fn default_steam_railworks_path() -> Option<PathBuf> {
         home.join(".steam/steam/steamapps/common/RailWorks"),
         home.join(".local/share/Steam/steamapps/common/RailWorks"),
     ];
-    for candidate in candidates {
-        if candidate.is_dir() {
-            return Some(candidate);
-        }
-    }
-    None
+    candidates.into_iter().find(|candidate| candidate.is_dir())
 }
