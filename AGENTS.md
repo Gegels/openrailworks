@@ -4,7 +4,7 @@ Read this file at the start of every Cloud Agent run on this repository.
 
 ## Project
 
-**OpenRailWorks** — clean-room reimplementation of the **Train Simulator Classic** (RailWorks) runtime, inspired by [openOMSI](https://openomsi.org/). Multicore, wgpu, Win/Linux/macOS. **Ships no game content.**
+**OpenRailWorks** — clean-room reimplementation of the **Train Simulator Classic** (RailWorks) runtime, inspired by [openOMSI](https://openomsi.org/). Multicore, wgpu, Win/Linux/macOS (x86_64 + ARM64, Steam Deck via Linux) from day one. **Ships no game content.**
 
 - **GitHub:** https://github.com/Gegels/openrailworks (monorepo root)
 - **License:** AGPL-3.0-only — see [LICENSE](LICENSE), [TRADEMARKS.md](TRADEMARKS.md)
@@ -19,7 +19,7 @@ Read this file at the start of every Cloud Agent run on this repository.
 | `orw-engine` + wgpu dep, SLO 60@1080p | wgpu window or headless CI smoke |
 | CI matrix Win/Linux/macOS | First route **display** (no driving yet) |
 
-Full roadmap: [docs/ROADMAP.md](docs/ROADMAP.md).
+Full roadmap (M0–M8): [docs/ROADMAP.md](docs/ROADMAP.md). Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Clean-room rule: [CONTRIBUTING.md](CONTRIBUTING.md) — binding for all agents (no disassembly, no copied content).
 
 ## Hard rules
 
@@ -48,6 +48,12 @@ cargo test --workspace
 cargo build --release -p orw-catalog
 cargo run -p orw-catalog -- doctor --railworks-path /path/to/RailWorks
 ```
+
+## Arbeitsweise wie „Wer wird Millionär“ (Georg)
+
+- Feature-Branch von `develop`, PR gegen `develop`, Agent merged selbst bei grüner CI.
+- **Nie** `release`, Tags `v*` oder Veröffentlichung ohne Georgs ausdrückliches Wort „Release“. Beta/Vorabversionen nur auf seine Anweisung. Siehe [docs/RELEASE_FREIGABE.md](docs/RELEASE_FREIGABE.md).
+- Meldungen an Georg auf Deutsch, in einfachen Worten, bei Entscheidungen und wenn ein Meilenstein fertig ist.
 
 ## Git branches (required)
 

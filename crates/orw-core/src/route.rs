@@ -41,10 +41,7 @@ pub fn scan_routes(
             continue;
         }
         let path = entry.path();
-        let id = entry
-            .file_name()
-            .to_string_lossy()
-            .into_owned();
+        let id = entry.file_name().to_string_lossy().into_owned();
 
         let tracks = path.join("Tracks.bin");
         let has_tracks_bin = tracks.is_file();
@@ -74,7 +71,7 @@ pub fn scan_routes(
         });
     }
 
-    routes.sort_by(|a, b| a.id.to_lowercase().cmp(&b.id.to_lowercase()));
+    routes.sort_by_key(|a| a.id.to_lowercase());
 
     let package_count = install
         .packages_dir
@@ -106,12 +103,7 @@ fn count_ap_archives(packages_dir: &PathBuf) -> usize {
 /// Well-known benchmark route identifiers (user-defined; match by folder name substring).
 pub fn benchmark_route_ids() -> &'static [&'static str] {
     &[
-        "Ringbahn",
-        "ringbahn",
-        "Berlin",
-        "Südast",
-        "Suedast",
-        "South",
+        "Ringbahn", "ringbahn", "Berlin", "Südast", "Suedast", "South",
     ]
 }
 
@@ -122,9 +114,7 @@ pub fn catalog_matches_benchmarks(catalog: &RouteCatalog) -> Vec<String> {
         .iter()
         .filter(|r| {
             let id = r.id.to_lowercase();
-            needles
-                .iter()
-                .any(|n| id.contains(&n.to_lowercase()))
+            needles.iter().any(|n| id.contains(&n.to_lowercase()))
         })
         .map(|r| r.id.clone())
         .collect()
