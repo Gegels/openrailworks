@@ -4,7 +4,7 @@ Read this file at the start of every Cloud Agent run on this repository.
 
 ## Project
 
-**OpenRailWorks** — clean-room reimplementation of the **Train Simulator Classic** (RailWorks) runtime, inspired by [openOMSI](https://openomsi.org/). Multicore, wgpu, Win/Linux/macOS. **Ships no game content.**
+**OpenRailWorks** — clean-room reimplementation of the **Train Simulator Classic** (RailWorks) runtime, inspired by [openOMSI](https://openomsi.org/). Multicore, wgpu, Win/Linux/macOS (x86_64 + ARM64, Steam Deck via Linux) from day one. **Ships no game content.**
 
 - **GitHub:** https://github.com/Gegels/openrailworks (monorepo root)
 - **License:** AGPL-3.0-only — see [LICENSE](LICENSE), [TRADEMARKS.md](TRADEMARKS.md)
